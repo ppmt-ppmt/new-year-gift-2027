@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>与你一起跨年</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: #fff1e7;
+        background: radial-gradient(
+          ellipse at 50% 8%,
+          #582b43 0%,
+          #28172e 38%,
+          #100f1c 100%
+        );
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 15% 22%, #e3ad7622, transparent 22%),
+          radial-gradient(circle at 88% 73%, #e77d9d20, transparent 27%);
+      }
+      #stars {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 38px 20px;
+        text-align: center;
+      }
+      .eyebrow {
+        color: #e8c7a8;
+        font-size: 11px;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+      }
+      .ornament {
+        margin: 16px 0 4px;
+        color: #ecc6a3;
+        font-size: 24px;
+        letter-spacing: 0.35em;
+      }
+      h1 {
+        margin: 12px 0;
+        font-family: "Songti SC", "SimSun", serif;
+        font-size: clamp(34px, 6vw, 68px);
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.3;
+      }
+      h1 em {
+        display: block;
+        font-style: normal;
+        color: #f2c7b4;
+      }
+      .subtitle {
+        margin: 8px 0 30px;
+        color: #d8b9b3;
+        font-size: 14px;
+        letter-spacing: 0.18em;
+      }
+      .clock {
+        width: min(620px, 100%);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .unit {
+        padding: 22px 8px 16px;
+        border: 1px solid #edd1bd3d;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #ffffff12, #ffffff05);
+        box-shadow:
+          0 18px 45px #08061145,
+          inset 0 1px #ffffff12;
+        backdrop-filter: blur(8px);
+      }
+      .number {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: clamp(38px, 6vw, 68px);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: #ffe5d0;
+      }
+      .label {
+        display: block;
+        margin-top: 13px;
+        color: #cdaea9;
+        font-size: 11px;
+        letter-spacing: 0.25em;
+      }
+      .date {
+        margin: 22px 0 0;
+        color: #c9aaa5;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      button {
+        margin-top: 30px;
+        padding: 13px 28px;
+        color: #2f1c29;
+        background: linear-gradient(110deg, #f7dcc0, #eeb8aa);
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        cursor: pointer;
+        box-shadow: 0 10px 28px #08040d66;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px #08040d88;
+      }
+      button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
+      }
+      .gift {
+        width: min(440px, 100%);
+        margin-top: 24px;
+        padding: 25px 30px;
+        border: 1px solid #eecdbb55;
+        border-radius: 18px;
+        background: #251522e8;
+        box-shadow: 0 20px 60px #08051188;
+      }
+      .gift[hidden] {
+        display: none;
+      }
+      .gift .heart {
+        color: #f1a5ad;
+        font-size: 23px;
+      }
+      .gift p {
+        margin: 12px 0 0;
+        color: #f4dcd2;
+        line-height: 1.9;
+        letter-spacing: 0.1em;
+      }
+      .signature {
+        margin-top: 26px;
+        color: #af8f91;
+        font-size: 10px;
+        letter-spacing: 0.35em;
+      }
+      @media (max-width: 520px) {
+        main {
+          padding: 35px 18px;
+        }
+        h1 {
+          letter-spacing: 0.06em;
+        }
+        .clock {
+          gap: 6px;
+        }
+        .unit {
+          padding: 17px 4px 13px;
+        }
+        .label {
+          letter-spacing: 0.1em;
+        }
+        .subtitle {
+          margin-bottom: 25px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <main>
+      <div class="eyebrow">FOR YOU · NEW YEAR 2027</div>
+      <div class="ornament" aria-hidden="true">✦ ♡ ✦</div>
+      <h1>和你一起<em>迎接新一年</em></h1>
+      <p class="subtitle">这一刻，想和你一起倒数</p>
+      <div class="clock" aria-label="跨年倒计时">
+        <div class="unit">
+          <span class="number" id="days">00</span
+          ><span class="label">天 DAYS</span>
+        </div>
+        <div class="unit">
+          <span class="number" id="hours">00</span
+          ><span class="label">时 HOURS</span>
+        </div>
+        <div class="unit">
+          <span class="number" id="minutes">00</span
+          ><span class="label">分 MINUTES</span>
+        </div>
+        <div class="unit">
+          <span class="number" id="seconds">00</span
+          ><span class="label">秒 SECONDS</span>
+        </div>
+      </div>
+      <p class="date" id="status">距离 2027 年 1 月 1 日 00:00 · 当地时间</p>
+      <button
+        id="open"
+        type="button"
+        aria-controls="gift"
+        aria-expanded="false"
+      >
+        拆开新年礼物 ♡
+      </button>
+      <section class="gift" id="gift" hidden>
+        <div class="heart" aria-hidden="true">♥</div>
+        <p>新年快乐。<br />新的一年，也想和你一起走过。</p>
+      </section>
+      <div class="signature">WITH LOVE · FOR YOU</div>
+    </main>
+    <script>
+      const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const fields = ["days", "hours", "minutes", "seconds"].map((id) =>
+        document.getElementById(id),
+      );
+      const pad = (value) => String(value).padStart(2, "0");
+      function updateCountdown() {
+        const left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        const values = [
+          Math.floor(left / 86400),
+          Math.floor(left / 3600) % 24,
+          Math.floor(left / 60) % 60,
+          left % 60,
+        ];
+        fields.forEach((field, index) => {
+          field.textContent = pad(values[index]);
+        });
+        if (left === 0)
+          document.getElementById("status").textContent =
+            "2027 已到来 · 新年快乐";
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      const button = document.getElementById("open");
+      const gift = document.getElementById("gift");
+      button.addEventListener("click", () => {
+        gift.hidden = !gift.hidden;
+        button.setAttribute("aria-expanded", String(!gift.hidden));
+        button.textContent = gift.hidden ? "拆开新年礼物 ♡" : "收起礼物 ♡";
+      });
+      const canvas = document.getElementById("stars");
+      const ctx = canvas.getContext("2d");
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      let points = [];
+      function resizeStars() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(window.innerWidth * ratio);
+        canvas.height = Math.round(window.innerHeight * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        points = Array.from({ length: 90 }, () => ({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          r: Math.random() * 1.3 + 0.3,
+          phase: Math.random() * 6.28,
+        }));
+        if (reduced) drawStars(0);
+      }
+      function drawStars(time) {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        points.forEach((point) => {
+          ctx.globalAlpha =
+            0.25 + 0.45 * (0.5 + 0.5 * Math.sin(time / 1400 + point.phase));
+          ctx.fillStyle = "#ffe2c4";
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, point.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        if (!reduced) requestAnimationFrame(drawStars);
+      }
+      window.addEventListener("resize", resizeStars);
+      resizeStars();
+      if (!reduced) requestAnimationFrame(drawStars);
+    </script>
+  </body>
+</html>
